@@ -1,77 +1,79 @@
 # DeepSeek Harness Desktop
 
-> An unofficial Windows desktop wrapper for [DeepSeek Harness](https://github.com/deepseek-ai/Dive), built with Electron.
+> 基于 Electron 构建的非官方 DeepSeek Harness Windows 桌面端封装。
 
-DeepSeek Harness Desktop packages the official `@deepseek-ai/dsh` Web profile as a focused desktop experience. It keeps Harness features such as sessions, models, tools, skills, plugins, agent presets, goals, plans, subagents, workflows, terminal access, and workspace management, while adding a native application lifecycle and Windows integrations.
+DeepSeek Harness Desktop 将官方 `@deepseek-ai/dsh` Web 配置文件封装为专注的桌面使用体验。它保留了 Harness 的会话、模型、工具、技能、插件、Agent 预设、目标、计划、子 Agent、工作流、终端和工作区管理等功能，并补充桌面应用生命周期与 Windows 系统集成。
 
-## Highlights
+## 功能特点
 
-- Runs the Harness Web runtime as a private child process bound to `127.0.0.1`.
-- Uses a native folder picker to choose and remember a workspace.
-- Keeps profiles, credentials, settings, and conversation data in Electron's per-user data folder via `DSH_HOME`.
-- Provides desktop actions for restart, workspace changes, logs, and the data directory.
-- Loads the Harness UI in an isolated `WebContentsView`; Node integration is disabled.
-- Opens external navigation in the system browser rather than inside the app.
-- Stops the Harness process tree when the application quits or changes workspace.
+- 以仅绑定 `127.0.0.1` 的私有子进程运行 Harness Web 运行时。
+- 使用原生文件夹选择器选择工作区，并在下次启动时自动记住。
+- 通过 `DSH_HOME` 将配置、凭据、设置与会话数据保存在 Electron 的用户数据目录中。
+- 提供重启、切换工作区、打开日志目录及打开数据目录等桌面操作。
+- 在隔离的 `WebContentsView` 中加载 Harness UI，禁用 Node 集成。
+- 外部链接使用系统默认浏览器打开，不在应用内跳转。
+- 退出应用或切换工作区时，会停止相应的 Harness 进程树。
 
-## Requirements
+## 环境要求
 
-- Windows 10 or later
-- A current Node.js LTS release and npm (for development)
-- A configured provider and API credential in Harness Settings
+- Windows 10 或更高版本
+- 当前 Node.js LTS 版本和 npm（从源码运行时需要）
+- 可在 Harness 设置中配置的模型服务商及 API Key
 
-## Run locally
+## 从源码运行
 
 ```powershell
+git clone https://github.com/Strom9898/deepseek-harness-desktop.git
+cd deepseek-harness-desktop
 npm install
 npm start
 ```
 
-On first launch, the app initializes the official `web` profile. Configure your model provider and credential from Harness Settings. Credentials remain in the local Harness data directory and are never exposed to the desktop renderer.
+首次启动时，应用会初始化官方 `web` 配置文件。请在 Harness 的设置页面中配置模型服务商和 API Key。凭据始终保存在本地 Harness 数据目录中，不会暴露给桌面渲染进程。
 
-## Build
+## 构建
 
-Create an unpacked app for smoke testing:
+生成用于冒烟测试的解压版应用：
 
 ```powershell
 npm run pack
 ```
 
-Create a portable Windows executable:
+生成便携式 Windows 可执行文件：
 
 ```powershell
 npm run dist:win
 ```
 
-Build artifacts are written to `release/` and intentionally excluded from Git.
+构建产物会写入 `release/`，该目录已被 Git 忽略，不会提交到仓库。
 
-## Architecture
+## 架构
 
 ```text
-Electron main process
-  - native window, menus, dialogs, and logs
-  - @deepseek-ai/dsh web --host 127.0.0.1 --port <free-port>
-  - WebContentsView -> official Harness Web UI
+Electron 主进程
+  - 原生窗口、菜单、对话框与日志
+  - @deepseek-ai/dsh web --host 127.0.0.1 --port <可用端口>
+  - WebContentsView -> 官方 Harness Web UI
 
-Electron renderer
-  - desktop toolbar and startup/error surface
+Electron 渲染进程
+  - 桌面工具栏与启动/错误提示界面
 ```
 
-This repository does not fork Harness product logic. Updating `@deepseek-ai/dsh` updates the embedded runtime and Web UI together, subject to upstream compatibility.
+本仓库不修改 Harness 的产品逻辑。升级 `@deepseek-ai/dsh` 会同时升级嵌入的运行时和 Web UI，但仍需遵循上游版本兼容性要求。
 
-## Security and privacy
+## 安全与隐私
 
-The runtime listens only on loopback (`127.0.0.1`). App data is stored locally under the Electron user-data directory. Never commit API keys, session data, or local runtime folders. Please report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+运行时只监听本机回环地址（`127.0.0.1`），应用数据保存在本地 Electron 用户数据目录。请勿提交 API Key、会话数据或本地运行时目录。如发现安全问题，请按 [SECURITY.md](SECURITY.md) 所述方式私下报告。
 
-## Project status
+## 项目说明
 
-This is an independent community project, not an official DeepSeek product. "DeepSeek" and related marks are trademarks of their respective owners. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for upstream attribution.
+这是独立的社区项目，并非 DeepSeek 官方产品。“DeepSeek”及相关标识归其各自权利人所有。有关上游项目与依赖的归属信息，请参阅 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 
-## Contributing
+## 贡献
 
-Contributions and issue reports are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request.
+欢迎提交 Issue 和 Pull Request。提交前请阅读[贡献指南](CONTRIBUTING.md)。
 
-## License
+## 开源协议
 
-The desktop wrapper in this repository is released under the [MIT License](LICENSE). Its dependencies remain subject to their own licenses.
+本仓库中的桌面端封装采用 [MIT License](LICENSE) 发布；其依赖项仍分别受各自许可证约束。
 
