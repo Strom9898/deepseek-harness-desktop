@@ -1,0 +1,9 @@
+node_modules/
+release/
+work/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+

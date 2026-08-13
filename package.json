@@ -1,0 +1,45 @@
+{
+  "name": "deepseek-harness-desktop",
+  "version": "0.1.0",
+  "description": "Desktop shell for DeepSeek Harness, powered by Electron",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.mjs",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "check": "node scripts/check.mjs",
+    "pack": "electron-builder --dir",
+    "dist:win": "electron-builder --win portable"
+  },
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.1.0-rc.6"
+  },
+  "devDependencies": {
+    "electron": "43.4.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "com.deepseek.harness.desktop",
+    "productName": "DeepSeek Harness Desktop",
+    "npmRebuild": false,
+    "asar": false,
+    "files": [
+      "electron/**/*",
+      "config/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "artifactName": "DeepSeek-Harness-Desktop-${version}-${arch}.${ext}",
+      "target": [
+        "portable"
+      ]
+    }
+  }
+}

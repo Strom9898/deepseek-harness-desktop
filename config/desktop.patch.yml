@@ -1,0 +1,11 @@
+# Electron already owns the native folder dialog used to choose the process
+# workspace. Pin Harness' in-app workspace management to its browser-based
+# picker so the host runtime never loads the native picker worker inside
+# Electron's embedded Node distribution.
+- id: directory-picker
+  disabled: true
+- insert:
+    - id: directory-picker-browse
+      name: '@deepseek-ai/dsh-host-directory-picker-browse'
+    - id: ui-directory-picker-browse
+      name: '@deepseek-ai/dsh-client-ui-directory-picker-browse'

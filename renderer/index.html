@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>DeepSeek Harness Desktop</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="desktop-bar">
+      <div class="brand" aria-label="DeepSeek Harness Desktop">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M4 16.4c0-5.9 4.7-10.7 10.6-10.7 4.4 0 8.2 2.6 9.8 6.4 2 .3 3.6 2 3.6 4.1 0 2.3-1.9 4.2-4.2 4.2h-1.7c-1.7 3.5-5.2 5.9-9.3 5.9-5.7 0-10.3-4.4-10.7-10h1.9v.1Z" />
+          <path class="brand-eye" d="M17.8 14.4a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" />
+          <path d="M7.2 21.1c2.9-.4 5.1-2.1 6.4-5.2-3.2 1-6.4.6-9.6-1.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <div class="brand-copy">
+          <span class="brand-name">DEEPSEEK</span>
+          <span class="brand-edition">HARNESS / DESKTOP</span>
+        </div>
+      </div>
+
+      <button class="workspace-button" id="workspace-button" type="button" title="切换工作区">
+        <span class="workspace-icon" aria-hidden="true"></span>
+        <span class="workspace-copy">
+          <span class="workspace-label">WORKSPACE</span>
+          <span id="workspace-name">正在载入…</span>
+        </span>
+        <span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+
+      <div class="desktop-actions">
+        <div class="status" id="status" data-status="starting">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-label">STARTING</span>
+        </div>
+        <button class="icon-button" id="restart-button" type="button" title="重新启动 Harness" aria-label="重新启动 Harness">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7" /></svg>
+        </button>
+        <button class="icon-button" id="logs-button" type="button" title="打开日志目录" aria-label="打开日志目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="startup-layer" id="startup-layer">
+      <div class="grid" aria-hidden="true"></div>
+      <section class="startup-card" aria-live="polite">
+        <div class="orbit" aria-hidden="true">
+          <span></span><span></span><span></span>
+          <div class="core">DSH</div>
+        </div>
+        <p class="eyebrow">LOCAL AGENT RUNTIME</p>
+        <h1 id="startup-title">正在启动 Harness</h1>
+        <p class="startup-message" id="startup-message">初始化插件运行时与本地服务。</p>
+        <div class="progress-track" id="progress-track"><span></span></div>
+        <div class="error-actions" id="error-actions" hidden>
+          <button class="primary-button" id="retry-button" type="button">重新启动</button>
+          <button class="secondary-button" id="error-logs-button" type="button">查看日志</button>
+        </div>
+      </section>
+      <p class="local-note">服务只监听 127.0.0.1 · 数据保存在本机</p>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
