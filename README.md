@@ -45,6 +45,14 @@ npm run pack
 npm run dist:win
 ```
 
+生成推荐的 Windows 安装程序：
+
+```powershell
+npm run dist:win:installer
+```
+
+安装程序会将应用固定安装到本地目录，后续启动无需重复解包。便携版适合临时使用，但首次启动可能因解包大量运行时文件而耗时较长。
+
 构建产物会写入 `release/`，该目录已被 Git 忽略，不会提交到仓库。
 
 ## 架构
